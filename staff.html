@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bookings list for staff, Hotel Mirador 37</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1636A8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/styles.css">
+  <script type="module" src="/src/staff.ts"></script>
+</head>
+<body>
+<!-- @header -->
+<main id="main">
+  <div class="page-head"><div class="wrap"><h1>Bookings</h1><p>For hotel staff. Shows stays that end today or later.</p></div></div>
+  <div class="wrap staff-wrap">
+    <form class="panel lookup" id="staff-login">
+      <div class="alert" id="staff-error" role="alert" hidden></div>
+      <div class="field"><label for="token">Staff key</label><input id="token" type="password" autocomplete="current-password" required></div>
+      <div class="field mt"><label for="from">Stays ending on or after</label><input id="from" type="date"></div>
+      <div class="form-actions"><span></span><button class="btn" type="submit">Show bookings</button></div>
+    </form>
+    <div id="staff-list" class="mt-lg"></div>
+  </div>
+</main>
+<!-- @footer -->
+</body></html>

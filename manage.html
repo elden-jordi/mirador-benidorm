@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>See or cancel your booking, Hotel Mirador 37 Benidorm</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1636A8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/styles.css">
+  <script type="module" src="/src/manage.ts"></script>
+</head>
+<body>
+<!-- @header -->
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <h1>See or cancel your booking</h1>
+      <p>Enter the reference from your confirmation and the email you booked with.</p>
+    </div>
+  </div>
+  <div class="wrap book-layout">
+    <div>
+      <form class="panel lookup" id="lookup" novalidate>
+        <div class="alert" id="lookup-error" role="alert" hidden></div>
+        <div class="field">
+          <label for="ref">Booking reference</label>
+          <input id="ref" name="ref" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="12" aria-describedby="ref-hint">
+          <p class="hint" id="ref-hint">Like M37-ABC234</p>
+        </div>
+        <div class="field mt">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+        </div>
+        <div class="form-actions"><span></span><button class="btn" type="submit">Find my booking</button></div>
+      </form>
+      <section class="panel" id="result" hidden aria-labelledby="result-title">
+        <h2 id="result-title" tabindex="-1"></h2>
+        <div id="result-body"></div>
+        <div class="alert" id="cancel-error" role="alert" hidden></div>
+        <div id="cancel-box" class="mt" hidden>
+          <p id="cancel-terms"></p>
+          <div class="btn-row">
+            <button class="btn ghost" type="button" id="cancel-ask">Cancel this booking</button>
+          </div>
+          <div id="cancel-confirm" hidden>
+            <p><strong>Cancel this booking?</strong> This can't be undone. The room goes back on sale.</p>
+            <div class="btn-row">
+              <button class="btn" type="button" id="cancel-yes">Yes, cancel it</button>
+              <button class="btn ghost" type="button" id="cancel-no">No, keep it</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <aside class="panel">
+      <h2>Need to change something?</h2>
+      <p>To change dates, rooms or names, cancel and book again while it's free, or email <a href="mailto:hola@mirador37.example">hola@mirador37.example</a> with your reference.</p>
+      <p>Lost your reference? Email us from the address you booked with.</p>
+    </aside>
+  </div>
+</main>
+<!-- @footer -->
+</body>
+</html>

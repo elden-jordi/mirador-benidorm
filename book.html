@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Book a room at Hotel Mirador 37 Benidorm</title>
+  <meta name="description" content="Choose dates, a room and meals. Pay at the hotel. Free cancellation until 3 days before.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1636A8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/styles.css">
+  <script type="module" src="/src/book.ts"></script>
+</head>
+<body>
+<!-- @header -->
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <h1>Book a room</h1>
+      <p>You pay at the hotel. Cancel for free until 3 days before you arrive.</p>
+      <ol class="steps" id="steps">
+        <li data-step="1" aria-current="step">Dates and guests</li>
+        <li data-step="2">Room</li>
+        <li data-step="3">Meals and extras</li>
+        <li data-step="4">Your details</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="wrap book-layout">
+    <form id="book" novalidate>
+      <noscript><p class="alert">Booking online needs JavaScript. You can also book by email: hola@mirador37.example</p></noscript>
+      <div class="alert" id="form-error" role="alert" hidden></div>
+
+      <section class="panel" data-panel="1" aria-labelledby="h-1">
+        <h2 id="h-1" tabindex="-1">When are you coming, and who with?</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="checkin">Arrive</label>
+            <input id="checkin" name="checkin" type="date" required aria-describedby="checkin-hint">
+            <p class="hint" id="checkin-hint">Check in from 15:00</p>
+          </div>
+          <div class="field">
+            <label for="checkout">Leave</label>
+            <input id="checkout" name="checkout" type="date" required aria-describedby="checkout-hint">
+            <p class="hint" id="checkout-hint">Check out by 11:00</p>
+          </div>
+        </div>
+        <div class="field mt">
+          <span class="label">Guests</span>
+          <div class="guests-inline" data-guests-inline>
+            <div class="stepper" data-key="adults" data-min="1" data-max="4">
+              <span class="who" id="lbl-adults">Adults<small>13 and over</small></span>
+              <span class="ctrl"><button type="button" data-step="-1" aria-label="One adult fewer">−</button><output aria-labelledby="lbl-adults" aria-live="polite">2</output><button type="button" data-step="1" aria-label="One adult more">+</button></span>
+            </div>
+            <div class="stepper" data-key="children" data-min="0" data-max="4">
+              <span class="who" id="lbl-children">Children<small>3 to 12, €15 a night each</small></span>
+              <span class="ctrl"><button type="button" data-step="-1" aria-label="One child fewer">−</button><output aria-labelledby="lbl-children" aria-live="polite">0</output><button type="button" data-step="1" aria-label="One child more">+</button></span>
+            </div>
+            <div class="stepper" data-key="infants" data-min="0" data-max="1">
+              <span class="who" id="lbl-infants">Babies<small>Under 3, free, with a cot</small></span>
+              <span class="ctrl"><button type="button" data-step="-1" aria-label="One baby fewer">−</button><output aria-labelledby="lbl-infants" aria-live="polite">0</output><button type="button" data-step="1" aria-label="One baby more">+</button></span>
+            </div>
+          </div>
+          <p class="hint">More than 5 people? Book one room at a time, or email us for a group price.</p>
+        </div>
+        <div class="form-actions">
+          <span></span>
+          <button class="btn" type="button" data-next="2">See rooms and prices</button>
+        </div>
+      </section>
+
+      <section class="panel" data-panel="2" aria-labelledby="h-2" hidden>
+        <h2 id="h-2" tabindex="-1">Choose a room</h2>
+        <p class="loading" id="rooms-loading" hidden>Checking which rooms are free…</p>
+        <fieldset class="choice-list" id="room-choices">
+          <legend class="visually-hidden">Room type</legend>
+        </fieldset>
+        <div class="form-actions">
+          <button class="btn ghost" type="button" data-back="1">Change dates</button>
+          <button class="btn" type="button" data-next="3">Choose meals</button>
+        </div>
+      </section>
+
+      <section class="panel" data-panel="3" aria-labelledby="h-3" hidden>
+        <h2 id="h-3" tabindex="-1">Meals and extras</h2>
+        <fieldset class="choice-list" id="board-choices">
+          <legend>Meals</legend>
+        </fieldset>
+        <fieldset class="choice-list mt-lg" id="extra-choices">
+          <legend>Extras, if you want them</legend>
+        </fieldset>
+        <div class="form-actions">
+          <button class="btn ghost" type="button" data-back="2">Change room</button>
+          <button class="btn" type="button" data-next="4">Enter your details</button>
+        </div>
+      </section>
+
+      <section class="panel" data-panel="4" aria-labelledby="h-4" hidden>
+        <h2 id="h-4" tabindex="-1">Who is staying?</h2>
+        <p>We send the confirmation to this email. We only use these details for your stay.</p>
+        <div class="grid-2">
+          <div class="field span-all">
+            <label for="g-name">Full name</label>
+            <input id="g-name" name="name" autocomplete="name" required maxlength="80">
+          </div>
+          <div class="field">
+            <label for="g-email">Email</label>
+            <input id="g-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120">
+          </div>
+          <div class="field">
+            <label for="g-phone">Mobile phone</label>
+            <input id="g-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25" aria-describedby="g-phone-hint">
+            <p class="hint" id="g-phone-hint">With the country code, like +44 7700 900123</p>
+          </div>
+          <div class="field">
+            <label for="g-country">Country you live in</label>
+            <select id="g-country" name="country" autocomplete="country-name" required>
+              <option value="">Choose</option>
+              <option>United Kingdom</option><option>Ireland</option><option>Spain</option><option>Netherlands</option><option>Belgium</option>
+              <option>France</option><option>Germany</option><option>Norway</option><option>Sweden</option><option>Denmark</option>
+              <option>Finland</option><option>Poland</option><option>Italy</option><option>Portugal</option><option>Switzerland</option>
+              <option>Austria</option><option>United States</option><option>Another country</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="g-arrival">Arrival time, if you know it</label>
+            <input id="g-arrival" name="arrival" type="time" aria-describedby="g-arrival-hint">
+            <p class="hint" id="g-arrival-hint">So the room is ready, or someone meets you</p>
+          </div>
+          <div class="field span-all">
+            <label for="g-notes">Anything we should know?</label>
+            <textarea id="g-notes" name="notes" maxlength="500" aria-describedby="g-notes-hint"></textarea>
+            <p class="hint" id="g-notes-hint">Allergies, a birthday, a high floor, flight number. Up to 500 characters.</p>
+          </div>
+        </div>
+        <label class="check mt">
+          <input type="checkbox" id="g-terms" required>
+          <span>I accept the <a href="/legal#terms" target="_blank" rel="noopener">booking terms<span class="visually-hidden"> (opens in a new tab)</span></a> and the <a href="/legal#privacy" target="_blank" rel="noopener">privacy notice<span class="visually-hidden"> (opens in a new tab)</span></a>.</span>
+        </label>
+        <div class="form-actions">
+          <button class="btn ghost" type="button" data-back="3">Change meals</button>
+          <button class="btn sun" type="submit" id="confirm">Confirm booking</button>
+        </div>
+      </section>
+    </form>
+
+    <section class="panel" id="done" hidden aria-labelledby="done-title">
+      <h2 id="done-title" tabindex="-1">Your room is booked.</h2>
+      <p>Your booking reference:</p>
+      <p class="done-ref" id="done-ref"></p>
+      <div id="done-body"></div>
+      <div class="btn-row no-print mt">
+        <a class="btn" id="done-ics" download="mirador-37-stay.ics" href="#">Add to my calendar</a>
+        <button class="btn ghost" type="button" id="done-print">Print</button>
+        <a class="btn ghost" id="done-manage" href="/manage">See or cancel this booking</a>
+      </div>
+    </section>
+
+    <aside class="panel summary" id="summary" aria-labelledby="sum-title">
+      <h2 id="sum-title">Your stay</h2>
+      <dl id="sum-facts"></dl>
+      <dl class="lines" id="sum-lines"></dl>
+      <div class="total"><span>Total</span><strong id="sum-total">–</strong></div>
+      <p class="note" id="sum-note">Choose dates to see prices. VAT included. Nothing to pay now.</p>
+    </aside>
+  </div>
+</main>
+<!-- @footer -->
+</body>
+</html>

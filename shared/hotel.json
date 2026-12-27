@@ -1,0 +1,143 @@
+{
+  "name": "Mirador 37",
+  "fullName": "Hotel Mirador 37 Benidorm",
+  "demo": true,
+  "tagline": "A 25-floor tower on Levante beach, with a pool on the roof.",
+  "address": {
+    "street": "Avinguda del Mediterrani",
+    "town": "03503 Benidorm, Alicante, Spain",
+    "lat": 38.5372,
+    "lng": -0.1215
+  },
+  "contact": {
+    "phoneDisplay": "[Phone number]",
+    "phone": null,
+    "email": "hola@mirador37.example",
+    "whatsapp": null
+  },
+  "checkIn": "15:00",
+  "checkOut": "11:00",
+  "freeCancelDays": 3,
+  "childFrom": 3,
+  "adultFrom": 13,
+  "maxNights": 30,
+  "bookAheadDays": 365,
+  "seasons": {
+    "low": [1, 2, 3, 11, 12],
+    "mid": [4, 5, 6, 9, 10],
+    "high": [7, 8]
+  },
+  "seasonNames": { "low": "Nov to Mar", "mid": "Apr to Jun, Sep, Oct", "high": "Jul and Aug" },
+  "guestPricing": { "extraAdult": 25, "child": 15 },
+  "rooms": [
+    {
+      "id": "city",
+      "name": "City double",
+      "floors": [2, 7],
+      "size": 22,
+      "beds": "One double bed or two singles",
+      "view": "The town and the Sierra Helada hills",
+      "maxAdults": 2,
+      "maxGuests": 2,
+      "count": 30,
+      "prices": { "low": 79, "mid": 109, "high": 149 },
+      "color": "#7FA7D9",
+      "summary": "A quiet room on the lower floors, facing inland. Good if you spend your days out.",
+      "features": ["Air conditioning", "Rain shower", "Fridge", "Safe", "Free Wi-Fi", "Blackout curtains"]
+    },
+    {
+      "id": "sea",
+      "name": "Sea double",
+      "floors": [8, 15],
+      "size": 26,
+      "beds": "One double bed or two singles, plus a sofa bed",
+      "view": "Levante beach and Benidorm Island",
+      "maxAdults": 3,
+      "maxGuests": 3,
+      "count": 40,
+      "prices": { "low": 99, "mid": 139, "high": 189 },
+      "color": "#1636A8",
+      "summary": "A balcony over the beach. You can see the island from bed.",
+      "features": ["Balcony with two chairs", "Air conditioning", "Rain shower", "Fridge", "Kettle", "Safe", "Free Wi-Fi"]
+    },
+    {
+      "id": "access",
+      "name": "Step-free sea double",
+      "floors": [8, 8],
+      "size": 30,
+      "beds": "One double bed, 50 cm high",
+      "view": "Levante beach and Benidorm Island",
+      "maxAdults": 2,
+      "maxGuests": 3,
+      "count": 4,
+      "prices": { "low": 99, "mid": 139, "high": 189 },
+      "color": "#2E9E8F",
+      "summary": "Wide doors, a roll-in shower with a seat and grab rails, and a step-free balcony.",
+      "features": ["90 cm doors", "Roll-in shower with seat", "Grab rails", "Low wardrobe rail", "Visual fire alarm", "Step-free balcony"]
+    },
+    {
+      "id": "family",
+      "name": "Family corner",
+      "floors": [16, 21],
+      "size": 38,
+      "beds": "One double bed and two singles, in two rooms",
+      "view": "Two sides: the sea and the old town",
+      "maxAdults": 4,
+      "maxGuests": 5,
+      "count": 18,
+      "prices": { "low": 139, "mid": 189, "high": 259 },
+      "color": "#FFB400",
+      "summary": "Two bedrooms with a sliding door between them, on a corner with windows on two sides.",
+      "features": ["Two bedrooms", "Corner balcony", "Bath and shower", "Fridge", "Kettle", "Safe", "Free Wi-Fi", "Cot on request"]
+    },
+    {
+      "id": "suite",
+      "name": "Sky suite",
+      "floors": [22, 24],
+      "size": 55,
+      "beds": "One king-size bed, plus a sofa bed",
+      "view": "The whole bay, from Poniente to the Sierra Helada",
+      "maxAdults": 3,
+      "maxGuests": 4,
+      "count": 6,
+      "prices": { "low": 219, "mid": 289, "high": 389 },
+      "color": "#D6336C",
+      "summary": "The top floors, a living room and a 20 m² terrace with loungers.",
+      "features": ["20 m² terrace", "Separate living room", "Freestanding bath", "Coffee machine", "Minibar", "Bathrobes", "Free Wi-Fi"]
+    }
+  ],
+  "boards": [
+    { "id": "room", "name": "Room only", "detail": "No meals included.", "adult": 0, "child": 0 },
+    { "id": "breakfast", "name": "Breakfast", "detail": "Buffet breakfast, 7:30 to 10:30.", "adult": 15, "child": 8 },
+    { "id": "half", "name": "Half board", "detail": "Breakfast and a buffet dinner, 19:00 to 22:00. Drinks not included.", "adult": 35, "child": 18 }
+  ],
+  "extras": [
+    { "id": "parking", "name": "Parking space", "detail": "Underground, with a lift to your floor. 30 spaces, held for you.", "price": 18, "per": "night", "stock": 30 },
+    { "id": "transfer-in", "name": "Airport pickup", "detail": "From Alicante airport, up to 4 people with luggage. We meet you at arrivals.", "price": 75, "per": "stay" },
+    { "id": "transfer-out", "name": "Ride to the airport", "detail": "Back to Alicante airport, up to 4 people.", "price": 75, "per": "stay" },
+    { "id": "late", "name": "Late check-out", "detail": "Keep the room until 14:00 on your last day.", "price": 35, "per": "stay" },
+    { "id": "cot", "name": "Baby cot", "detail": "For children under 3. Made up before you arrive.", "price": 0, "per": "stay" }
+  ],
+  "facilities": [
+    { "name": "Roof pool and bar", "where": "Floor 25", "hours": "10:00 to 20:00, bar until midnight", "season": "April to October", "detail": "A 15 m pool, heated in spring and autumn, with loungers and the best view in the building. Adults only after 18:00." },
+    { "name": "Garden pool", "where": "Ground floor", "hours": "9:00 to 19:00", "season": "All year", "detail": "A larger pool with a shallow end for children, under the palm trees. Towels at the garden desk." },
+    { "name": "Restaurant", "where": "Floor 1", "hours": "Breakfast 7:30 to 10:30, dinner 19:00 to 22:00", "season": "All year", "detail": "Buffet with a cooking station. Gluten-free, vegetarian and vegan dishes are labelled every day." },
+    { "name": "Spa", "where": "Floor 1", "hours": "10:00 to 20:00", "season": "All year", "detail": "Sauna, steam room and hot tub, free for guests over 16. Massages booked at reception." },
+    { "name": "Gym", "where": "Floor 1", "hours": "Open 24 hours", "season": "All year", "detail": "Treadmills, bikes, weights. Your room card opens the door." },
+    { "name": "Kids' club", "where": "Ground floor", "hours": "10:00 to 13:00 and 16:00 to 19:00", "season": "June to September", "detail": "Games and crafts for ages 4 to 11, with two staff. Free." },
+    { "name": "Reception", "where": "Ground floor", "hours": "Open 24 hours", "season": "All year", "detail": "Luggage room, beach towels, bike hire, umbrellas, adapters and tickets for parks and boats." },
+    { "name": "Parking", "where": "Basement", "hours": "Open 24 hours", "season": "All year", "detail": "30 spaces, 2.0 m height limit, two chargers for electric cars. Book a space with your room." }
+  ],
+  "faq": [
+    { "q": "When can I check in and out?", "a": "Check in from 15:00, check out by 11:00. Arriving early? Leave your bags at reception and use the pools straight away. You can book a late check-out until 14:00." },
+    { "q": "Can I cancel?", "a": "Yes. Cancel for free until 3 days before you arrive, on the Manage booking page. After that, the first night is charged." },
+    { "q": "When do I pay?", "a": "At the hotel, when you arrive. We take cards and cash. This website never asks for your card." },
+    { "q": "Do children stay for free?", "a": "Children under 3 stay free and can have a free cot. Children from 3 to 12 pay €15 a night. From 13, guests count as adults." },
+    { "q": "Can I bring my dog?", "a": "Assistance dogs are always welcome. Other pets are not allowed." },
+    { "q": "Is there Wi-Fi?", "a": "Yes, free and fast in every room, the pools and the restaurant. No password needed after you log in with your room number." },
+    { "q": "Is the hotel accessible?", "a": "Yes. There is step-free access from the street and the car park, lifts to every floor including the roof, and four step-free rooms on floor 8. The garden pool has a hoist." },
+    { "q": "Can I smoke?", "a": "Not inside, and not on balconies. There is a smoking area in the garden." },
+    { "q": "Do you have special diets?", "a": "Yes. Gluten-free, lactose-free, vegetarian and vegan dishes are labelled at every meal. Tell us about allergies when you book." },
+    { "q": "How do I get from the airport?", "a": "Alicante airport is about 60 km away, 45 minutes by car. Book our pickup with your room, take a taxi, or take the bus to Benidorm bus station and a 10-minute taxi from there." }
+  ]
+}

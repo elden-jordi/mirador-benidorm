@@ -1,0 +1,17 @@
+import type hotelData from "./hotel.json";
+export declare const hotel: typeof hotelData;
+export type Stay = { checkin: string; checkout: string; adults: number; children: number; infants: number };
+export type Quote = { lines: { label: string; amount: number }[]; total: number; nights: number; freeUntil: string; room: string; firstNight: number };
+export declare function parseDay(s: string): number;
+export declare function toDay(t: number): string;
+export declare function todayInSpain(): string;
+export declare function addDays(day: string, n: number): string;
+export declare function nightsBetween(a: string, b: string): number;
+export declare function seasonOf(day: string): "low" | "mid" | "high";
+export declare function room(id: string): (typeof hotelData)["rooms"][number] | undefined;
+export declare function nights(a: string, b: string): string[];
+export declare function checkStay(s: Stay): string | null;
+export declare function checkFit(r: (typeof hotelData)["rooms"][number], s: Stay): string | null;
+export declare function quote(q: Stay & { roomId: string; board?: string; extras?: string[] }): Quote;
+export declare function euros(n: number): string;
+export declare function prettyDay(day: string, opts?: Intl.DateTimeFormatOptions): string;

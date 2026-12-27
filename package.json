@@ -1,0 +1,29 @@
+{
+  "name": "mirador-benidorm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --no-warnings=ExperimentalWarning server/server.mjs",
+    "build": "tsc --noEmit && vite build",
+    "posters": "node scripts/posters.mjs",
+    "check": "node scripts/check.mjs",
+    "start": "node --no-warnings=ExperimentalWarning server/server.mjs --prod"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@fontsource-variable/unbounded": "^6.0.0",
+    "@fontsource/atkinson-hyperlegible-next": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

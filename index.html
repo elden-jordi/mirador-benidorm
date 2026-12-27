@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hotel Mirador 37 Benidorm: a tower on Levante beach</title>
+  <meta name="description" content="A 25-floor hotel on Levante beach in Benidorm, with a pool on the roof. Book online and pay at the hotel. Free cancellation until 3 days before.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1636A8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Hotel Mirador 37 Benidorm">
+  <meta property="og:description" content="A 25-floor tower on Levante beach, with a pool on the roof.">
+  <meta property="og:image" content="/posters/hero-sunset.jpg">
+  <link rel="preload" as="image" href="/posters/hero-sunset.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="/src/styles.css">
+  <script type="module" src="/src/home.ts"></script>
+  <!-- @hotelschema -->
+  <!-- @faqschema -->
+</head>
+<body>
+<!-- @header -->
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-stage" id="bay-stage">
+      <img class="poster" id="bay-poster" src="/posters/hero-sunset.jpg" width="1600" height="1000"
+        alt="Drawing of Benidorm bay at sunset: a line of towers along two beaches, the old town on its headland, the island offshore and the Mirador 37 tower lit up on Levante beach.">
+      <fieldset class="sky-control" id="sky-control" hidden>
+        <legend>Time of day in the 3D view</legend>
+        <label><input type="radio" name="sky" value="morning"><span>Morning</span></label>
+        <label><input type="radio" name="sky" value="noon"><span>Noon</span></label>
+        <label><input type="radio" name="sky" value="sunset" checked><span>Sunset</span></label>
+        <label><input type="radio" name="sky" value="night"><span>Night</span></label>
+      </fieldset>
+      <button class="three-toggle" id="bay-toggle" type="button" hidden>Turn on 3D</button>
+      <p class="hero-hint" id="bay-hint" hidden>Drag to look around the bay</p>
+    </div>
+
+    <div class="hero-card">
+      <h1 id="hero-title">Sleep high above Levante beach.</h1>
+      <p class="lede">A 25-floor tower across the road from the sand, with a pool on the roof. Pay when you arrive, cancel free until 3 days before.</p>
+      <form class="search" id="quick-search" action="/book" method="get">
+        <div class="field">
+          <label for="qs-in">Arrive</label>
+          <input id="qs-in" name="checkin" type="date" required>
+        </div>
+        <div class="field">
+          <label for="qs-out">Leave</label>
+          <input id="qs-out" name="checkout" type="date" required>
+        </div>
+        <div class="field guests">
+          <span class="label" id="qs-guests-label">Guests</span>
+          <div class="guests-pop" data-guests>
+            <button type="button" aria-expanded="false" aria-describedby="qs-guests-label">2 adults</button>
+            <div class="guests-panel" hidden role="group" aria-label="Guests">
+              <div class="stepper" data-key="adults" data-min="1" data-max="4">
+                <span class="who">Adults<small>13 and over</small></span>
+                <span class="ctrl"><button type="button" data-step="-1" aria-label="One adult fewer">−</button><output aria-live="polite">2</output><button type="button" data-step="1" aria-label="One adult more">+</button></span>
+              </div>
+              <div class="stepper" data-key="children" data-min="0" data-max="4">
+                <span class="who">Children<small>3 to 12</small></span>
+                <span class="ctrl"><button type="button" data-step="-1" aria-label="One child fewer">−</button><output aria-live="polite">0</output><button type="button" data-step="1" aria-label="One child more">+</button></span>
+              </div>
+              <div class="stepper" data-key="infants" data-min="0" data-max="1">
+                <span class="who">Babies<small>Under 3, stay free</small></span>
+                <span class="ctrl"><button type="button" data-step="-1" aria-label="One baby fewer">−</button><output aria-live="polite">0</output><button type="button" data-step="1" aria-label="One baby more">+</button></span>
+              </div>
+              <button type="button" class="btn small" data-close>Done</button>
+            </div>
+            <input type="hidden" name="adults" value="2">
+            <input type="hidden" name="children" value="0">
+            <input type="hidden" name="infants" value="0">
+          </div>
+        </div>
+        <button class="btn sun" type="submit">See rooms and prices</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="section rooms" id="rooms" aria-labelledby="rooms-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="rooms-title">The higher you sleep, the more sea you see.</h2>
+        <p>Five kinds of room, stacked by view. Choose a floor to see what is there and what it costs a night for two.</p>
+      </div>
+      <div class="tower-layout">
+        <div class="tower-stage" id="tower-stage">
+          <img class="poster" id="tower-poster" src="/posters/tower.jpg" width="800" height="1000" loading="lazy"
+            alt="Drawing of the Mirador 37 tower, with each band of floors in the colour of its room type.">
+          <p class="stage-note" id="tower-note" hidden>Tap a floor, or drag to turn the tower</p>
+        </div>
+        <div>
+          <!-- @floorlist -->
+          <div class="room-detail" id="room-detail" aria-live="polite">
+            <!-- @roomdetail -->
+          </div>
+          <p class="room-note">Prices are per night for two adults, with VAT. An extra adult adds €25 a night, a child from 3 to 12 adds €15, babies are free.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section white" id="hotel" aria-labelledby="hotel-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="hotel-title">What is where, and when it opens.</h2>
+        <p>Everything below is free for guests, except massages, parking and the bar.</p>
+      </div>
+      <!-- @timetable -->
+    </div>
+  </section>
+
+  <section class="section" id="benidorm" aria-labelledby="benidorm-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="benidorm-title">Benidorm, from the front door.</h2>
+        <p>Walking times are from the hotel and roughly right. Opening hours of parks and boats change every season, so check before you go.</p>
+      </div>
+
+      <div class="guide-grid">
+        <div>
+          <h3>Beaches</h3>
+          <ul class="place-list">
+            <li><strong>Levante</strong><span>Two kilometres of soft sand, lifeguards in season, busy and lively. Right across the road.</span><span class="dist">1 minute on foot</span></li>
+            <li><strong>Mal Pas</strong><span>A small, calmer beach tucked under the old town, next to the port.</span><span class="dist">18 minutes on foot</span></li>
+            <li><strong>Poniente</strong><span>Longer and quieter than Levante, with a wavy, colourful promenade. Good for a sunset walk.</span><span class="dist">35 minutes on foot, 10 by taxi</span></li>
+            <li><strong>Cala del Tío Ximo and Almadrava</strong><span>Small rocky coves at the foot of the Sierra Helada. Bring water shoes.</span><span class="dist">30 minutes on foot</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>In town</h3>
+          <ul class="place-list">
+            <li><strong>Old town and the Balcón del Mediterráneo</strong><span>White streets, the blue-domed church of San Jaime and Santa Ana, and a lookout between both beaches.</span><span class="dist">20 minutes on foot</span></li>
+            <li><strong>Benidorm Island</strong><span>Boats leave the port for the island several times a day. Some have glass bottoms.</span><span class="dist">22 minutes to the port, then about 15 by boat</span></li>
+            <li><strong>Sierra Helada</strong><span>A natural park of cliffs. The walk to the Albir lighthouse takes about two hours each way.</span><span class="dist">Path starts 30 minutes on foot</span></li>
+            <li><strong>Aqualandia and Mundomar</strong><span>A water park and a marine park, side by side at the foot of the Sierra Helada. Summer season.</span><span class="dist">25 minutes on foot</span></li>
+            <li><strong>Terra Mítica and Terra Natura</strong><span>A theme park and a zoo just outside town. Reception sells tickets.</span><span class="dist">10 minutes by taxi</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Day trips</h3>
+          <ul class="place-list">
+            <li><strong>Altea</strong><span>A hilltop old town of white houses and a blue-tiled church dome.</span><span class="dist">11 km, by TRAM line 9 or bus</span></li>
+            <li><strong>Guadalest</strong><span>A village and castle on a rock, above a turquoise reservoir.</span><span class="dist">25 km inland, by car or day tour</span></li>
+            <li><strong>Fonts de l'Algar</strong><span>River pools and waterfalls you can swim in, near Callosa d'en Sarrià.</span><span class="dist">20 km, by car or tour</span></li>
+            <li><strong>Villajoyosa</strong><span>A fishing town with brightly painted seafront houses and a chocolate museum.</span><span class="dist">10 km, by TRAM line 1</span></li>
+            <li><strong>Alicante</strong><span>The city, its castle on the hill and the palm-lined Explanada.</span><span class="dist">45 km, by TRAM line 1 or car</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="weather" aria-labelledby="weather-title">
+        <h3 id="weather-title">What the weather does</h3>
+        <div class="weather-scroll" tabindex="0" role="region" aria-labelledby="weather-title">
+          <table id="weather-table">
+            <caption>Rough averages over many years. Air is the usual afternoon high, sea is the water at the beach. Your week may differ.</caption>
+            <thead>
+              <tr><td></td><th scope="col">Jan</th><th scope="col">Feb</th><th scope="col">Mar</th><th scope="col">Apr</th><th scope="col">May</th><th scope="col">Jun</th><th scope="col">Jul</th><th scope="col">Aug</th><th scope="col">Sep</th><th scope="col">Oct</th><th scope="col">Nov</th><th scope="col">Dec</th></tr>
+            </thead>
+            <tbody>
+              <tr data-bars="sun"><th scope="row">Air, °C</th><td>17</td><td>17</td><td>19</td><td>21</td><td>24</td><td>28</td><td>31</td><td>31</td><td>28</td><td>25</td><td>20</td><td>17</td></tr>
+              <tr data-bars="sea"><th scope="row">Sea, °C</th><td>14</td><td>14</td><td>14</td><td>16</td><td>18</td><td>22</td><td>25</td><td>26</td><td>25</td><td>22</td><td>19</td><td>16</td></tr>
+              <tr><th scope="row">Rainy days</th><td>4</td><td>3</td><td>3</td><td>4</td><td>3</td><td>1</td><td>1</td><td>1</td><td>4</td><td>5</td><td>4</td><td>4</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="guide-grid weather">
+        <div>
+          <h3>Getting around</h3>
+          <ul class="place-list">
+            <li><strong>On foot</strong><span>The seafront is flat and step-free from Levante to the old town.</span></li>
+            <li><strong>Town buses</strong><span>Frequent lines run along the seafront and up to the bus station. Pay on board with a card.</span></li>
+            <li><strong>TRAM</strong><span>The coast tram. Line 1 runs south to Alicante, line 9 north to Altea and Dénia. Benidorm's main stop is the Intermodal station, 8 minutes by taxi.</span></li>
+            <li><strong>Taxis</strong><span>Ranks along the seafront, or reception calls one for you.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Festivals</h3>
+          <ul class="place-list">
+            <li><strong>Benidorm Fest</strong><span>Early in the year, Spain chooses its Eurovision song here, in a week of shows.</span></li>
+            <li><strong>Easter week</strong><span>Processions through the old town.</span></li>
+            <li><strong>Fiestas Patronales</strong><span>Mid-November: the town's biggest week, with parades, fireworks and a famous fancy-dress day.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Good to know</h3>
+          <ul class="place-list">
+            <li><strong>Emergencies: 112</strong><span>Free, any phone, in English too. Local police: 092.</span></li>
+            <li><strong>Doctors</strong><span>Health centres in town. The main hospital, Marina Baixa, is in Villajoyosa, 15 minutes by car.</span></li>
+            <li><strong>Pharmacies</strong><span>Look for the green cross. One is always open at night: the rota is on every pharmacy door.</span></li>
+            <li><strong>Plugs and money</strong><span>Two round pins, 230 V. Euros. Cards almost everywhere.</span></li>
+            <li><strong>Meal times</strong><span>Lunch from about 13:30, dinner from 20:00, though seafront places serve all day.</span></li>
+            <li><strong>Beach flags</strong><span>Green: swim. Yellow: take care. Red: do not swim.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section white" id="find-us" aria-labelledby="find-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="find-title">Find us on the Levante seafront.</h2>
+        <p>Between the old town and the Sierra Helada, with the island straight ahead.</p>
+      </div>
+      <div class="find-layout">
+        <div class="map-box">
+          <!-- @map -->
+          <div class="map-info" id="map-info" aria-live="polite"><p><strong>Mirador 37.</strong> Choose a place on the map to see how far it is.</p></div>
+        </div>
+        <div>
+          <address class="address">Hotel Mirador 37<br>Avinguda del Mediterrani<br>03503 Benidorm, Alicante, Spain</address>
+          <div class="btn-row">
+            <a class="btn" id="dir-google" href="https://www.google.com/maps/dir/?api=1&amp;destination=38.5372,-0.1215" rel="noopener" target="_blank">Directions in Google Maps<span class="visually-hidden"> (opens in a new tab)</span></a>
+            <a class="btn ghost" href="https://www.openstreetmap.org/?mlat=38.5372&amp;mlon=-0.1215#map=16/38.5372/-0.1215" rel="noopener" target="_blank">OpenStreetMap<span class="visually-hidden"> (opens in a new tab)</span></a>
+          </div>
+          <ul class="route-list">
+            <li><h3>From Alicante airport (ALC), 60 km</h3><p>45 minutes by car or taxi on the AP-7, which has no tolls. Or book our pickup with your room. A direct bus runs from the airport to Benidorm bus station in about an hour.</p></li>
+            <li><h3>From Valencia airport (VLC), 140 km</h3><p>About 1 hour 40 by car. Coaches run from the airport and the city to Benidorm.</p></li>
+            <li><h3>By train</h3><p>Take the train to Alicante, then the TRAM line 1 to Benidorm, about 70 minutes.</p></li>
+            <li><h3>By car</h3><p>Leave the AP-7 or the N-332 at the Benidorm exits and follow signs to Playa de Levante. Our car park is under the hotel, 2.0 m height limit.</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="questions" aria-labelledby="questions-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="questions-title">Before you ask.</h2>
+        <p>The things guests ask most. Anything else, email us and a person answers, usually within a few hours.</p>
+      </div>
+      <!-- @faq -->
+      <div class="contact-strip">
+        <p>Still wondering? <a href="mailto:hola@mirador37.example">hola@mirador37.example</a></p>
+        <a class="btn" href="/book">Book a room</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<aside class="book-dock" id="book-dock" aria-label="Book a room">
+  <p><strong>From €79 a night</strong><br>Pay at the hotel</p>
+  <a class="btn" href="/book">Book a room</a>
+</aside>
+
+<!-- @roomdata -->
+<!-- @footer -->
+</body>
+</html>
